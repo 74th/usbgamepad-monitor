@@ -16,16 +16,23 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+var version = "1.0.0"
+
 func main() {
 	list := flag.Bool("list", false, "list detected USB gamepads")
+	showVersion := flag.Bool("version", false, "print the program version")
 	flag.Usage = func() {
-		fmt.Fprintf(flag.CommandLine.Output(), "Usage: usbgamepad-monitor [--list | %s]\n", deviceArgument)
+		fmt.Fprintf(flag.CommandLine.Output(), "Usage: usbgamepad-monitor [--version | --list | %s]\n", deviceArgument)
 		flag.PrintDefaults()
 	}
 	flag.Parse()
-	if flag.NArg() > 1 || (*list && flag.NArg() != 0) {
+	if flag.NArg() > 1 || (*list && flag.NArg() != 0) || (*showVersion && (*list || flag.NArg() != 0)) {
 		flag.Usage()
 		os.Exit(2)
+	}
+	if *showVersion {
+		fmt.Println(version)
+		return
 	}
 	if *list {
 		listGamepads()

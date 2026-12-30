@@ -9,6 +9,9 @@ Windows 側の DirectInput / XInput の認識やマッピングを検証する�
 
 ## ビルドと起動
 
+ビルド済みバイナリは [GitHub Releases](https://github.com/74th/usbgamepad-monitor/releases) から取得できます。
+OS と CPU に合ったアーカイブを展開し、`./usbgamepad-monitor --version` でバージョンを確認できます。
+
 Go 1.23 以上でビルドできます。対応アーキテクチャは amd64 と arm64 です。実行にはビルド済みのバイナリひとつを使います。
 
 ```sh
@@ -59,3 +62,7 @@ sudo setfacl -m "u:$USER:r" /dev/input/eventN
 ```
 
 `setfacl` は Ubuntu の `acl` パッケージに含まれます。Xbox 互換モードで evdev ノードが作られない場合は、`lsusb` やカーネルログを確認し、そのモードの USB インターフェースに `xpad` などの対応ドライバーが割り当てられているか調べてください。
+
+## リリース
+
+`1.0.0` のような数字のタグを GitHub にプッシュすると、GitHub Actions がタグの値をバージョンに設定し、Linux・macOS の amd64・arm64 用アーカイブを GitHub Release に添付します。
